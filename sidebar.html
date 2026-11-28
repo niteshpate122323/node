@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nitesh Patel's Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- The sidebar lives in sidebar.css + sidebar.js and is shared by every
+         page. This file is only a preview harness for the panel on its own —
+         nothing here defines any sidebar markup, style or behaviour. -->
+    <link rel="stylesheet" href="sidebar.css" />
+    <style>
+      /* Preview backdrop only — stands in for the canvas the panel normally
+         sits beside, so the dark theme reads correctly in isolation. */
+      body { margin: 0; display: flex; overflow: hidden; font-family: Inter, sans-serif; background: #0b0b0c; }
+      .filler { flex: 1 1 auto; height: 100vh; background: #0b0b0c; }
+    </style>
+  </head>
+  <body>
+    <script src="sidebar.js"></script>
+    <div class="filler"></div>
+  </body>
+</html>

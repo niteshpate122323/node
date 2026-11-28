@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+
+
+<div class="pan-layer">
+<main class="page">
+
+  <!-- Node system : root node + connectors + one column per board -->
+  <div class="nodes-board" id="nodesBoard">
+    <svg class="connectors" id="connectors"></svg>
+
+    <div class="root-wrap">
+      <div class="card root-card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="root-title">ENGINEERING FRAMEWORK</h2>
+            <p class="card-sub" data-edit-key="root-sub">Master node — every board below hangs from here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="node-row" id="nodeRow">
+
+      <!-- Main node : the Development & Delivery board -->
+      <div class="node-col node-col--main">
+        <p class="node-cat" data-edit-key="dev-cat">Development &amp; Delivery</p>
+        <h1 class="page-title" data-edit-key="dev-title">[DEVELOPMENT &amp; DELIVERY]</h1>
+
+  <!-- Row 1 : Tools / Objective -->
+  <section class="grid-2">
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5L21 12"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="dev-tools-title">TOOLS</h2>
+            <p class="card-sub" data-edit-key="dev-tools-sub">Editors, CLIs, infra &amp; trackers used by the team</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="dev-objective-title">OBJECTIVE</h2>
+            <p class="card-sub" data-edit-key="dev-objective-sub">What this function is supposed to achieve</p>
+          </div>
+        </div>
+      </div>
+      <textarea class="describe" data-key="dev-objective" rows="1" placeholder="Describe...">Ship working software to production in small, frequent, low-risk increments.
+
+Success looks like four numbers:
+• A commit reaches production with zero manual intervention
+• Lead time for changes stays under 24 hours
+• Change failure rate stays below 15%
+• A new developer can deploy on day one, no tribal knowledge required
+
+Every section below exists to serve those four numbers.</textarea>
+    </div>
+  </section>
+
+  <!-- Row 2 : Delivery Pipeline (full width) -->
+  <section>
+    <div class="card card--wide">
+      <div class="card-head">
+        <span class="icon-badge">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/></svg>
+        </span>
+        <div class="card-titles">
+          <h2 data-edit-key="dev-pipeline-title">DELIVERY PIPELINE</h2>
+          <p class="card-sub" data-edit-key="dev-pipeline-sub">The path an idea takes from backlog to production</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3 : three columns -->
+  <section class="grid-3">
+    <div class="col divided">
+      <h3 class="label" data-edit-key="dev-stages-label">SDLC STAGES</h3>
+      <textarea class="describe" data-key="dev-stages" rows="1" placeholder="Describe...">1. BACKLOG — ticket written with explicit acceptance criteria
+2. GROOMING — scope cut until the work fits inside two days
+3. BRANCH — feature/issue-123-slug off main, draft PR opened immediately
+4. LOCAL — dev container up, test suite green before the first commit
+5. REVIEW — CI passes, one approval, squash-merge
+6. STAGING — auto-deploys on every merge to main
+7. PRODUCTION — canary 5% then 25% then 100%
+8. OBSERVE — dashboards and SLO burn checked for 24 hours</textarea>
+    </div>
+    <div class="col divided">
+      <h3 class="label" data-edit-key="dev-cicd-label">CI/CD SETUP</h3>
+      <textarea class="describe" data-key="dev-cicd" rows="1" placeholder="Describe...">GitHub Actions — .github/workflows/ci.yml
+lint, typecheck, unit, build, integration, deploy — in that order.
+
+Guards enforced on every pull request:
+• ESLint plus Prettier check
+• tsc --noEmit with no exceptions list
+• Vitest, 80% coverage floor on changed files
+• npm audit — high and critical block the merge
+• Docker image must build successfully
+
+Deploy rules:
+main branch  → staging, automatic
+tag v*       → production, behind one manual approval
+rollback     → re-tag the previous release, never hand-edit prod</textarea>
+    </div>
+    <div class="col divided">
+      <h3 class="label" data-edit-key="dev-debt-label">TECH DEBT &amp; MAINTENANCE</h3>
+      <textarea class="describe" data-key="dev-debt" rows="1" placeholder="Describe...">Weekly (Monday standup): triage failing and flaky tests, assign a named owner.
+
+Fortnightly: Renovate dependency PRs merged in batches, never one at a time.
+
+Quarterly: one full sprint on debt, no features shipped.
+• Delete dead feature flags and unreachable code paths
+• Raise coverage on the ten hottest files
+• Rewrite anything two developers are afraid to touch
+
+Standing rule: leave the file better than the ticket required.</textarea>
+    </div>
+  </section>
+
+  <!-- Row 4 : 2 x 2 process cards -->
+  <section class="grid-2">
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M4 6h2M4 12h2M4 18h2"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="dev-process-title">DEVELOPMENT PROCESS</h2>
+            <p class="card-sub" data-edit-key="dev-process-sub">The defined sequence for a ticket to become shipped code</p>
+          </div>
+        </div>
+      </div>
+      <textarea class="describe" data-key="dev-process" rows="1" placeholder="Describe...">Pick the ticket, then read the acceptance criteria out loud. If you cannot say them back, the ticket is not ready.
+
+Create feature/issue-slug off main and open a DRAFT pull request straight away, before writing code.
+
+Write the test first. Watch it fail. Then write the smallest thing that makes it pass.
+
+Commit in reviewable chunks. Rebase onto main; never merge main into your branch.
+
+Mark the PR ready only when CI is green and you have read your own diff.
+
+Squash-merge with a conventional commit message.
+
+Stay on the deploy for one hour and watch the dashboards.</textarea>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="dev-review-title">CODE REVIEW</h2>
+            <p class="card-sub" data-edit-key="dev-review-sub">The structure that keeps the codebase readable and safe</p>
+          </div>
+        </div>
+      </div>
+      <textarea class="describe" data-key="dev-review" rows="1" placeholder="Describe...">Author's job before asking for review:
+• Keep it under 400 changed lines, otherwise split it
+• The description explains why, not what
+• Leave inline comments on your own tricky parts
+
+Reviewer's job:
+• First pass inside 24 hours
+• Block only on correctness, security, and readability
+• Style arguments go to the linter config, not the thread
+• Prefix a comment with "Nit:" to mean non-blocking
+
+Two approvals required for anything touching auth, payments, or the database schema.</textarea>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4"/><path d="M12 3a6.5 6.5 0 0 0-4 11.6c.8.7 1.3 1.5 1.5 2.4h5c.2-.9.7-1.7 1.5-2.4A6.5 6.5 0 0 0 12 3z"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="dev-risk-title">RISK &amp; BLOCKERS</h2>
+            <p class="card-sub" data-edit-key="dev-risk-sub">The prepared responses to the things that stop a release</p>
+          </div>
+        </div>
+      </div>
+      <textarea class="describe" data-key="dev-risk" rows="1" placeholder="Describe...">Blocked on another team — escalate in the shared channel within two hours, not at the retro.
+
+Requirements keep changing — freeze the scope, cut it down, ship the smallest useful slice.
+
+Test passes locally but fails in CI — the environment is the bug; reproduce it inside the container.
+
+Performance dropped — profile before arguing. No optimization without a flame graph.
+
+Merge conflict on a hot file — the file is too large; split it as its own PR first.
+
+Production incident — stop all merges, assign a scribe, blameless postmortem within 48 hours.</textarea>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <span class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="m4 20 .8-3.2L16.5 5a2.1 2.1 0 0 1 3 3L8.2 19.8 4 20z"/><path d="m14.5 7 3 3"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2 data-edit-key="dev-release-title">RELEASE &amp; DEPLOYMENT</h2>
+            <p class="card-sub" data-edit-key="dev-release-sub">How the build is formally shipped and the decision is signed off</p>
+          </div>
+        </div>
+      </div>
+      <textarea class="describe" data-key="dev-release" rows="1" placeholder="Describe...">Pre-release checklist, run by the named release owner:
+  [ ] changelog generated from conventional commits
+  [ ] migration tested against a copy of production data
+  [ ] feature flags created and defaulted to OFF
+  [ ] rollback plan written and rehearsed
+  [ ] on-call engineer confirmed for the deploy window
+
+Ship: canary at 5%, check error rate and p95 latency, then 25%, then 100%.
+
+Announce in #releases with the version, the diff link, and the runbook.
+
+Close the ticket only after 24 hours of clean SLO burn.</textarea>
+    </div>
+  </section>
+      </div><!-- /node-col--main -->
+
+      <button class="add-node-btn" id="addNodeBtn" title="Add node">+</button>
+    </div><!-- /node-row -->
+  </div><!-- /nodes-board -->
+
+</main>
+</div>
+
+<!-- workspace layer must resolve the namespace before the board reads it -->
+<script src="../js/store.js" data-root=".."></script>
+<script src="shell.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
